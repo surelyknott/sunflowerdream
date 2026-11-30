@@ -1,0 +1,153 @@
+@property --cat-drop {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 22;
+}
+
+@property --cat-hop {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --cat-weight {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-encounter="cat"] {
+  --cat-duration: 8s;
+}
+
+.astronaut-cat {
+  /* Match the cubic curve of the stem at the cat's current grip height. */
+  --grip-position: calc(1 - var(--cat-drop) / var(--cat-stem-rise));
+  --grip-x: calc(
+    var(--cat-stem-x) + 3 * var(--cat-stem-bend) * var(--grip-position) *
+    (1 - var(--grip-position)) * (1 - 2 * var(--grip-position))
+  );
+  transform: translate(
+    calc(var(--grip-x) + var(--cat-hop, 0) * 1px),
+    calc(var(--cat-stem-top) + var(--cat-drop) * 1px)
+  );
+  animation: cat-visit var(--cat-duration) ease-in-out both;
+}
+
+.cat-body {
+  transform-origin: 0 0;
+  transform: skewX(var(--wind-lean))
+    rotate(calc(var(--cat-hop, 0) * -.45deg))
+    scaleY(calc(1 + var(--cat-hop, 0) * .006));
+}
+
+.cat-speech {
+  transform-origin: 120px -56px;
+  animation: cat-speech-fade 1.27s ease-in-out calc(var(--cat-duration) * var(--cat-speech-at)) both;
+}
+
+.cat-speech--first {
+  --cat-speech-at: .385;
+}
+
+.cat-speech--second {
+  --cat-speech-at: .55;
+}
+
+.cat-speech text {
+  font: 700 17px ui-rounded, "Avenir Next", system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-encounter="cat"] .scene-world {
+    animation:
+      breeze 4.8s ease-in-out var(--breeze-delay, 0ms) infinite,
+      cat-weight var(--cat-duration) ease-in-out both;
+  }
+
+  .astronaut-cat {
+    animation: cat-climb var(--cat-duration) linear both;
+  }
+
+  .cat-paw {
+    --reach: -9px;
+    animation: paw-bound 660ms ease-in-out 4, paw-reach 370ms ease-in-out 5.76s 6;
+  }
+
+  .cat-paw--far {
+    --reach: 7px;
+  }
+
+  .cat-eyes {
+    transform-origin: 32px -26.5px;
+    animation: cat-blink var(--cat-duration) ease-in-out both;
+  }
+
+  .cat-speech {
+    animation-name: cat-speech-pop;
+  }
+}
+
+@keyframes cat-climb {
+  0% {
+    --cat-drop: var(--cat-entry-drop);
+    --cat-hop: 0;
+  }
+  5% { --cat-drop: calc(var(--cat-entry-drop) * .8); --cat-hop: 16; }
+  8%, 10% { --cat-drop: calc(var(--cat-entry-drop) * .72); --cat-hop: 0; }
+  13% { --cat-drop: calc(var(--cat-entry-drop) * .58); --cat-hop: 18; }
+  16%, 18% { --cat-drop: calc(var(--cat-entry-drop) * .47); --cat-hop: 0; }
+  21% { --cat-drop: calc(var(--cat-entry-drop) * .33); --cat-hop: 18; }
+  24%, 26% { --cat-drop: calc(var(--cat-entry-drop) * .25); --cat-hop: 0; }
+  29.5% { --cat-drop: calc(var(--cat-entry-drop) * .085); --cat-hop: 15; }
+  33% { --cat-drop: 17; --cat-hop: 0; }
+  40%, 66% { --cat-drop: 22; }
+  72% {
+    --cat-drop: 34;
+    animation-timing-function: cubic-bezier(.42, 0, .68, .92);
+  }
+  100% { --cat-drop: var(--cat-entry-drop); }
+}
+
+@keyframes cat-weight {
+  0%, 100% { --cat-weight: 0; }
+  25% { --cat-weight: .45; }
+  39% { --cat-weight: 1.26; }
+  49% { --cat-weight: .94; }
+  59% { --cat-weight: 1.34; }
+  69% { --cat-weight: .62; }
+  78% { --cat-weight: .62; }
+  94% { --cat-weight: .12; }
+}
+
+@keyframes paw-bound {
+  0%, 100% { transform: none; }
+  56% { transform: translate(-7px, var(--reach)); }
+}
+
+@keyframes paw-reach {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(var(--reach)); }
+}
+
+@keyframes cat-blink {
+  0%, 40.4%, 42.4%, 59.4%, 61.4%, 100% { transform: none; }
+  41.4%, 60.4% { transform: scaleY(.14); }
+}
+
+@keyframes cat-speech-pop {
+  0% { opacity: 0; transform: translateY(4px) scale(.8); }
+  16% { opacity: 1; transform: translateY(-3px) scale(1.06); }
+  80% { opacity: 1; transform: translateY(-5px); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes cat-speech-fade {
+  0%, 100% { opacity: 0; }
+  16%, 80% { opacity: 1; }
+}
+
+@keyframes cat-visit {
+  0%, 13%, 100% { opacity: 0; }
+  29%, 77% { opacity: 1; }
+}

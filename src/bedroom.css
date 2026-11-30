@@ -1,0 +1,279 @@
+.bedroom-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f6d6bb, #fff1dc 66%, #ffefd9);
+  --bedroom-duration: 8.8s;
+  --bedroom-walk-at: calc(var(--bedroom-duration) * .72);
+  --bedroom-step-time: calc(var(--bedroom-duration) * .052);
+}
+
+.bedroom-bed-girl {
+  animation: leave-bed var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-waking-head {
+  transform-origin: 48px 89px;
+  animation: wake-up var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-bed-girl .bedroom-open-eyes {
+  animation: wake-eyes var(--bedroom-duration) step-end both;
+}
+
+.bedroom-closed-eyes {
+  animation: sleep-eyes var(--bedroom-duration) step-end both;
+}
+
+.bedroom-wake-smile {
+  animation: wake-smile var(--bedroom-duration) step-end both;
+}
+
+.bedroom-startled-mouth {
+  animation: wake-surprise var(--bedroom-duration) step-end both;
+}
+
+.bedroom-sitting-top {
+  animation: sit-top var(--bedroom-duration) ease-out both;
+}
+
+.bedroom-walker {
+  transform-origin: 68px 201px;
+  animation: bedroom-walk var(--bedroom-duration) linear both;
+}
+
+.bedroom-leg {
+  animation: bedroom-step var(--bedroom-step-time) ease-in-out var(--bedroom-walk-at) 4;
+}
+
+.bedroom-leg--near {
+  transform-origin: 72px 137px;
+}
+
+.bedroom-leg--far {
+  transform-origin: 54px 137px;
+  animation-delay: calc(var(--bedroom-walk-at) - var(--bedroom-step-time) / 2);
+  animation-iteration-count: 4.5;
+}
+
+.bedroom-walk-body {
+  transform-origin: 63px 126px;
+  animation:
+    stretch-posture var(--bedroom-duration) ease-in-out both,
+    bedroom-bob calc(var(--bedroom-step-time) / 2) ease-in-out var(--bedroom-walk-at) 8;
+}
+
+.bedroom-stretch-arm {
+  animation: stretch-arm var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-stretch-arm--far {
+  --rest-angle: -72deg;
+  transform-origin: 48px 88px;
+}
+
+.bedroom-stretch-arm--near {
+  --rest-angle: 73deg;
+  transform-origin: 85px 89px;
+}
+
+.bedroom-rest-arm {
+  animation: rest-arm var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-arm {
+  transform-origin: 82px 93px;
+  animation: bedroom-arm-swing var(--bedroom-step-time) ease-in-out var(--bedroom-walk-at) 4;
+}
+
+.bedroom-walker .bedroom-open-eyes {
+  transform-origin: 45px 61px;
+  animation: tired-eyes var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-walk-smile {
+  animation: yawn-smile var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-yawn {
+  transform-origin: 46px 77px;
+  animation: yawn var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-question {
+  transform-origin: 65px -87px;
+  animation: question-pop var(--bedroom-duration) ease-in-out both;
+}
+
+.bedroom-question text {
+  font: 650 21px ui-rounded, "Avenir Next", system-ui, sans-serif;
+}
+
+@keyframes wake-up {
+  0%, 8% { transform: translate(0px, 38px) rotate(63deg); }
+  16% { transform: translateY(-5px) rotate(-5deg); }
+  21%, 100% { transform: none; }
+}
+
+@keyframes wake-smile {
+  0%, 20.5%, 100% { opacity: 1; }
+  8.6% { opacity: 0; }
+}
+
+@keyframes wake-surprise {
+  0%, 20.5%, 100% { opacity: 0; }
+  8.6% { opacity: 1; }
+}
+
+@keyframes wake-eyes {
+  0% { opacity: 0; }
+  8.6%, 100% { opacity: 1; }
+}
+
+@keyframes sleep-eyes {
+  0% { opacity: 1; }
+  8.6%, 100% { opacity: 0; }
+}
+
+@keyframes sit-top {
+  0%, 8.6% { opacity: 0; }
+  14%, 100% { opacity: 1; }
+}
+
+@keyframes leave-bed {
+  0%, 23% { opacity: 1; transform: none; }
+  31% { opacity: 1; transform: translate(118px, 29px); }
+  34.4%, 100% { opacity: 0; transform: translate(143px, 62px); }
+}
+
+@keyframes bedroom-walk {
+  0%, 31% { opacity: 0; visibility: hidden; transform: translate(-12px, -21px); }
+  34.4% { opacity: 1; visibility: visible; transform: translateY(2px) scale(.98); }
+  36.2%, 72% { opacity: 1; transform: none; }
+  92.8% { opacity: 1; transform: translateX(179px); }
+  97% { opacity: 1; transform: translate(189px, -19px) scale(.94); }
+  100% { opacity: 0; transform: translate(198px, -27px) scale(.91); }
+}
+
+@keyframes stretch-arm {
+  0%, 35.5%, 53.5%, 100% { opacity: 0; transform: rotate(var(--rest-angle)) scale(.8); }
+  40% { opacity: 1; transform: rotate(calc(var(--rest-angle) * .28)); }
+  44%, 48% { opacity: 1; transform: none; }
+}
+
+@keyframes rest-arm {
+  0%, 35.5%, 53.5%, 100% { opacity: 1; }
+  39%, 50% { opacity: 0; }
+}
+
+@keyframes stretch-posture {
+  0%, 36%, 55%, 100% { transform: none; }
+  44%, 48% { transform: translateY(-3px) scale(1.01, 1.06); }
+}
+
+@keyframes tired-eyes {
+  0%, 36%, 54%, 69% { transform: scaleY(.58); }
+  43%, 47% { transform: scaleY(.12); }
+  73%, 100% { transform: none; }
+}
+
+@keyframes yawn-smile {
+  0%, 37%, 53%, 100% { opacity: 1; }
+  41%, 50% { opacity: 0; }
+}
+
+@keyframes yawn {
+  0%, 37%, 53%, 100% { opacity: 0; transform: scale(.3); }
+  42%, 49% { opacity: 1; transform: none; }
+}
+
+@keyframes question-pop {
+  0%, 53% { opacity: 0; transform: translateY(5px) scale(.94); }
+  56.5% { opacity: 1; transform: none; }
+  69% { opacity: 1; transform: translateY(-2px); }
+  72%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes bedroom-step {
+  0%, 100% { transform: rotate(16deg); }
+  26% { transform: translateY(-8px); }
+  50% { transform: rotate(-16deg); }
+  74% { transform: none; }
+}
+
+@keyframes bedroom-bob {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-4px) scaleY(1.02); }
+}
+
+@keyframes bedroom-arm-swing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(11deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bedroom-scene {
+    --bedroom-duration: 6.8s;
+  }
+
+  .bedroom-bed-girl {
+    animation-name: leave-bed-still;
+  }
+
+  .bedroom-waking-head {
+    animation-timing-function: step-end;
+  }
+
+  .bedroom-walker {
+    animation-name: walk-to-door-still;
+  }
+
+  .bedroom-stretch-arm {
+    animation-name: stretch-arm-still;
+  }
+
+  .bedroom-yawn {
+    animation-name: yawn-still;
+  }
+
+  .bedroom-question {
+    animation-name: question-still;
+  }
+
+  .bedroom-leg,
+  .bedroom-walk-body,
+  .bedroom-arm {
+    animation: none;
+  }
+}
+
+@keyframes leave-bed-still {
+  0%, 31% { opacity: 1; }
+  34.4%, 100% { opacity: 0; }
+}
+
+@keyframes walk-to-door-still {
+  0%, 31% { opacity: 0; visibility: hidden; }
+  34.4%, 74% { opacity: 1; visibility: visible; transform: none; }
+  79% { opacity: 0; transform: none; animation-timing-function: step-end; }
+  81% { opacity: 0; transform: translate(185px, -18px); }
+  86%, 95% { opacity: 1; transform: translate(185px, -18px); }
+  100% { opacity: 0; transform: translate(185px, -18px); }
+}
+
+@keyframes stretch-arm-still {
+  0%, 36%, 53.5%, 100% { opacity: 0; }
+  40%, 49% { opacity: 1; }
+}
+
+@keyframes yawn-still {
+  0%, 37%, 53%, 100% { opacity: 0; }
+  42%, 49% { opacity: 1; }
+}
+
+@keyframes question-still {
+  0%, 53%, 72%, 100% { opacity: 0; }
+  56.5%, 69% { opacity: 1; }
+}

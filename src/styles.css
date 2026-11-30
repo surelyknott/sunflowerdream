@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  background: #a8d8ea;
+  --outline: #38291f;
+  --cream: #fff3df;
+  --skin: #ffdbb6;
+  --leaf: #9ca85a;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.opening-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(148deg, #a4d4e7, #a8d8ea 47%, #b9e2ed);
+}
+
+.foreground,
+.cloud {
+  position: absolute;
+  display: block;
+}
+
+.foreground {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.cloud {
+  transform: translateY(calc(var(--sky-lift, 0) * min(100vw / 600, 100dvh / 1056)));
+}
+
+.cloud--high {
+  inset-block-start: 4.5%;
+  inset-inline-end: 5.2%;
+  inline-size: min(31%, 18vh);
+}
+
+.cloud--low {
+  inset-block-start: 24%;
+  inset-inline-start: 3.8%;
+  inline-size: min(25%, 14.5vh);
+}
+
+.ink {
+  stroke: var(--outline);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .cloud--high {
+    inset-inline-end: max(5%, calc(50% - 32vh));
+  }
+
+  .cloud--low {
+    inset-inline-start: max(5%, calc(50% - 35vh));
+  }
+}

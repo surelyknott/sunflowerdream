@@ -1,0 +1,93 @@
+.altitude-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.ufo-target {
+  --ufo-duration: 5.4s;
+  transform: translate(var(--bloom-focus-x), max(var(--bloom-focus-y), var(--ufo-top-clearance)));
+}
+
+.ufo-pass {
+  transform: translate(54px, -94px);
+  animation: ufo-visit var(--ufo-duration) linear both;
+}
+
+.ufo-scan {
+  animation: ufo-scan var(--ufo-duration) ease-in-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenery-cloud {
+    animation: drift-cloud 21s ease-in-out infinite alternate;
+  }
+
+  [data-scenery="high-cloud"] .scenery-cloud,
+  [data-scenery="small-cloud"] .scenery-cloud {
+    animation-direction: alternate-reverse;
+  }
+
+  .scenery-bird {
+    animation: pass-bird 11s linear infinite;
+  }
+
+  .bird-wing {
+    transform-origin: 4px 9px;
+    animation: flap-wing 760ms ease-in-out infinite alternate;
+  }
+
+  .scenery-plane {
+    animation: pass-plane 13s linear infinite;
+  }
+
+  .ufo-pass {
+    animation-name: ufo-flight;
+  }
+}
+
+@keyframes drift-cloud {
+  from { transform: translateX(-13px); }
+  to { transform: translateX(19px); }
+}
+
+@keyframes pass-bird {
+  0% { opacity: 0; transform: translateX(-124px); }
+  12%, 77% { opacity: 1; }
+  90%, 100% { opacity: 0; transform: translateX(250px); }
+}
+
+@keyframes flap-wing {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes pass-plane {
+  0% { opacity: 0; transform: translateX(-228px); }
+  10%, 86% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(285px); }
+}
+
+@keyframes ufo-visit {
+  0%, 8%, 100% { opacity: 0; }
+  25%, 74% { opacity: 1; }
+}
+
+@keyframes ufo-flight {
+  0% {
+    transform: translate(var(--ufo-arrival-x), -151px) rotate(-10deg);
+    animation-timing-function: cubic-bezier(.16, .75, .29, 1);
+  }
+  31% { transform: translate(59px, -97px) rotate(4deg); }
+  43% { transform: translate(52px, -93px) rotate(-1deg); }
+  57% { transform: translate(54px, -96px) rotate(1deg); }
+  70% {
+    transform: translate(61px, -93px) rotate(3deg);
+    animation-timing-function: cubic-bezier(.44, 0, .72, .25);
+  }
+  100% { transform: translate(var(--ufo-departure-x), -186px) rotate(-14deg); }
+}
+
+@keyframes ufo-scan {
+  0%, 34%, 68%, 100% { opacity: 0; }
+  42%, 59% { opacity: 1; }
+}

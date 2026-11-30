@@ -1,0 +1,477 @@
+.grow-trigger {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grow-trigger:enabled {
+  cursor: pointer;
+}
+
+.grow-trigger:focus-visible {
+  outline: 2px solid var(--outline);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px var(--cream);
+}
+
+.opening-prompt {
+  position: absolute;
+  inset-block-start: 53%;
+  inset-inline-start: calc(50% - min(18vw, 12vh));
+  margin: 0;
+  color: var(--outline);
+  font: 600 clamp(0.875rem, 4vw, 1.125rem)/1.3 ui-rounded, "Avenir Next", system-ui, sans-serif;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .opening-prompt {
+    inset-inline-start: calc(50% - max(9rem, 14vh));
+  }
+}
+
+.boy-travel {
+  visibility: hidden;
+}
+
+.boy-kneeling-legs,
+.plant-flecks {
+  opacity: 0;
+}
+
+.girl-arrival {
+  --balcony-offset: 52px;
+  transform: translateX(var(--balcony-offset));
+}
+
+.girl-eyes {
+  transform: translate(-2.5px, 3px);
+}
+
+.scene-world {
+  --sway-load: calc(var(--flower-breeze, 0) + var(--cat-weight, 0));
+  --wind-lean: calc(var(--sway-angle) * var(--sway-load));
+  --tip-lean: calc(24deg * var(--cat-weight, 0));
+  --bloom-roll: calc(3deg * var(--sway-load) + 8deg * var(--cat-weight, 0));
+  --bloom-focus-x: calc(
+    var(--bloom-x) + tan(var(--wind-lean)) * var(--stem-span) +
+    tan(var(--tip-lean)) * 115px +
+    sin(var(--bloom-roll)) * var(--bloom-center-offset)
+  );
+  --bloom-focus-y: calc(var(--bloom-join-y) - cos(var(--bloom-roll)) * var(--bloom-center-offset));
+}
+
+.balcony-boy-head {
+  --eye-x: 361px;
+  --eye-y: 490px;
+  --rest-gaze: .91;
+  --head-turn: 12deg;
+  transform-origin: 370px 528px;
+}
+
+.balcony-girl-head {
+  --eye-x: 472px;
+  --eye-y: 501px;
+  --rest-gaze: .8;
+  --head-turn: 10deg;
+  transform-origin: 48px 90px;
+}
+
+[data-watching] :is(.balcony-boy-head, .balcony-girl-head) {
+  --gaze-elevation: atan2(calc(var(--eye-y) - var(--bloom-focus-y)), calc(var(--eye-x) - var(--bloom-focus-x)));
+  --gaze-lift: max(0, calc(sin(var(--gaze-elevation)) + var(--rest-gaze)));
+  --gaze-side: cos(var(--gaze-elevation));
+  transform: rotate(calc(var(--head-turn) * var(--gaze-lift)));
+}
+
+[data-watching] .balcony-boy-eyes {
+  transform: translate(
+    calc(1px + (var(--gaze-side) - .43) * 2px),
+    calc(3px - var(--gaze-lift) * 4.6px)
+  );
+}
+
+[data-watching] .girl-eyes {
+  transform: translate(
+    calc(-2.5px - (var(--gaze-side) - .6) * 2px),
+    calc(3px - var(--gaze-lift) * 4.6px)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-opening] {
+    --balcony-at: calc(var(--walk-time) + 530ms);
+    --notice-at: calc(var(--balcony-at) + 420ms);
+    --offer-at: calc(var(--notice-at) + 380ms);
+    --kneel-at: calc(var(--offer-at) + 760ms);
+    --lower-time: 720ms;
+    --release-at: calc(var(--kneel-at) + var(--lower-time));
+    --breeze-delay: calc(var(--release-at) + 650ms);
+    --rise-at: calc(var(--release-at) + 260ms);
+    --rise-time: 430ms;
+    --exit-at: calc(var(--rise-at) + var(--rise-time));
+    --rejoin-at: calc(var(--exit-at) + var(--exit-time) + 280ms);
+    --prompt-at: calc(var(--rejoin-at) + 850ms);
+    /* The body shift offsets the arm's arc so the stem lands at its original x. */
+    --kneel-shift: translate(8px, 42px);
+    --plant-angle: 60deg;
+  }
+
+  [data-opening] .boy-travel {
+    animation:
+      walk-in var(--walk-time) linear both,
+      walk-out var(--exit-time) linear var(--exit-at) forwards;
+  }
+
+  [data-opening] .boy-leg {
+    --leg-delay: 0ms;
+    --leg-cycles: var(--walk-cycles);
+    --foot-at-stop: var(--stride);
+    animation:
+      step var(--step-time) ease-in-out var(--leg-delay) var(--leg-cycles),
+      plant-foot 155ms ease-out var(--walk-time) forwards,
+      step var(--exit-step-time) ease-in-out var(--exit-leg-at, var(--exit-at)) var(--exit-leg-cycles, var(--exit-cycles));
+  }
+
+  [data-opening] .boy-leg--far {
+    --leg-delay: calc(var(--step-time) / -2);
+    --leg-cycles: calc(var(--walk-cycles) + 0.5);
+    --foot-at-stop: calc(-1 * var(--stride));
+    --exit-leg-at: calc(var(--exit-at) - var(--exit-step-time) / 2);
+    --exit-leg-cycles: calc(var(--exit-cycles) + .5);
+    transform-origin: 63px 166px;
+  }
+
+  [data-opening] .boy-leg--near {
+    transform-origin: 91px 166px;
+  }
+
+  [data-opening] .boy-walk-legs {
+    transform-origin: 75px 237px;
+    animation:
+      crouch-legs var(--lower-time) ease-in-out var(--kneel-at) forwards,
+      crouch-legs var(--rise-time) ease-in-out var(--rise-at) reverse forwards;
+  }
+
+  [data-opening] .boy-kneeling-legs {
+    transform-origin: 75px 237px;
+    animation:
+      show-kneeling-legs var(--lower-time) ease-in-out var(--kneel-at) forwards,
+      show-kneeling-legs var(--rise-time) ease-in-out var(--rise-at) reverse forwards;
+  }
+
+  [data-opening] .boy-body {
+    transform-origin: 77px 167px;
+    animation:
+      step-bob calc(var(--step-time) / 2) ease-in-out calc(var(--walk-cycles) * 2),
+      settle 270ms ease-out var(--walk-time),
+      kneel var(--lower-time) ease-in-out var(--kneel-at) forwards,
+      kneel var(--rise-time) ease-in-out var(--rise-at) reverse forwards,
+      step-bob calc(var(--exit-step-time) / 2) ease-in-out var(--exit-at) calc(var(--exit-cycles) * 2);
+  }
+
+  [data-opening] .boy-body .boy-head {
+    transform-origin: 70px 100px;
+    animation:
+      look-up 330ms ease-out var(--walk-time) backwards,
+      look-at-stem 420ms ease-in-out var(--kneel-at) forwards,
+      face-right var(--rise-time) ease-in-out var(--rise-at) forwards;
+  }
+
+  [data-opening] .boy-arm {
+    transform-origin: 82px 109px;
+    transform: rotate(24deg);
+    animation:
+      carry-swing var(--step-time) ease-in-out var(--walk-cycles),
+      offer-flower 560ms ease-out var(--offer-at) forwards,
+      lower-arm var(--lower-time) ease-in-out var(--kneel-at) forwards,
+      drop-arm var(--rise-time) ease-in-out var(--rise-at) forwards,
+      exit-arm-swing var(--exit-step-time) ease-in-out var(--exit-at) var(--exit-cycles);
+  }
+
+  [data-opening] .boy-free-arm {
+    transform-origin: 63px 109px;
+    animation:
+      free-arm-swing var(--step-time) ease-in-out var(--walk-cycles),
+      free-arm-swing var(--exit-step-time) ease-in-out var(--exit-at) var(--exit-cycles);
+  }
+
+  [data-opening] .boy-flower {
+    transform-origin: 145px 82px;
+    animation:
+      flower-sway var(--step-time) ease-in-out var(--walk-cycles),
+      flower-settle 560ms ease-in-out var(--offer-at),
+      keep-flower-upright var(--lower-time) ease-in-out var(--kneel-at) forwards,
+      hide-held-flower 1ms step-end var(--release-at) forwards;
+  }
+
+  [data-opening] .boy-flower-rays {
+    animation:
+      fade-in 260ms ease-out calc(var(--offer-at) + 360ms) both,
+      fade-in 160ms ease-in calc(var(--kneel-at) - 140ms) reverse forwards;
+  }
+
+  [data-opening] .planted-sunflower {
+    animation: fade-in 1ms step-end var(--release-at) both;
+  }
+
+  [data-opening] .planted-bloom {
+    transform-origin: 168px 1009px;
+    animation: settle-stem 440ms ease-out var(--release-at);
+  }
+
+  .scene-world {
+    animation: breeze 4.8s ease-in-out var(--breeze-delay, 0ms) infinite;
+  }
+
+  .flower-sway {
+    transform-origin: 168px 1009px;
+    transform: skewX(calc(-1 * var(--wind-lean)));
+  }
+
+  .flower-tip {
+    transform-origin: 168px var(--tip-base-y);
+    transform: skewX(calc(-1 * var(--tip-lean)));
+  }
+
+  .flower-sway .sunflower-head {
+    transform-origin: 0px 8px;
+    /* Keep the head round while the stem leans. */
+    transform: skewX(calc(var(--wind-lean) + var(--tip-lean))) rotate(var(--bloom-roll));
+  }
+
+  .growth-leaf {
+    animation: unfurl 320ms ease-out both;
+  }
+
+  [data-opening] .plant-flecks {
+    animation: settle-earth 380ms ease-out var(--release-at);
+  }
+
+  [data-opening] .girl-arrival {
+    animation:
+      step-out 560ms cubic-bezier(.22, .68, .32, 1) var(--balcony-at) both,
+      make-room 460ms ease-in-out calc(var(--rejoin-at) - 180ms) forwards;
+  }
+
+  [data-opening]:not([data-watching]) .girl-eyes {
+    transform-origin: 46px 61px;
+    transform: none;
+    animation:
+      blink 150ms ease-in-out var(--notice-at),
+      gaze-down 380ms ease-out calc(var(--kneel-at) + 200ms) forwards;
+  }
+
+  [data-opening] .boy-balcony {
+    animation: balcony-pop 510ms ease-out var(--rejoin-at) both;
+  }
+
+  [data-opening] .girl-smile {
+    transform-origin: 46px 75px;
+    animation: smile 240ms ease-out calc(var(--notice-at) + 120ms) backwards;
+  }
+
+  [data-opening] .opening-prompt {
+    animation: fade-in 450ms ease-out var(--prompt-at) both;
+  }
+}
+
+@keyframes walk-in {
+  from { transform: translateX(var(--walk-from)); visibility: visible; }
+  88% {
+    transform: translateX(calc(var(--walk-from) * .12));
+    animation-timing-function: cubic-bezier(.3, .35, .65, 1);
+  }
+  to { transform: none; visibility: visible; }
+}
+
+@keyframes walk-out {
+  from { transform: none; visibility: visible; }
+  10% { transform: translateX(calc(var(--exit-to) * .07)); }
+  to { transform: translateX(var(--exit-to)); visibility: hidden; }
+}
+
+@keyframes step {
+  0%, 100% { transform: rotate(var(--stride)); }
+  25% { transform: translateY(-12px); }
+  50% { transform: rotate(calc(-1 * var(--stride))); }
+  75% { transform: none; }
+}
+
+@keyframes plant-foot {
+  from { transform: rotate(var(--foot-at-stop)); }
+  to { transform: none; }
+}
+
+@keyframes step-bob {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-4px) scaleY(1.025); }
+}
+
+@keyframes settle {
+  0%, 100% { transform: none; }
+  35% { transform: scale(1.035, .965); }
+  72% { transform: scale(.995, 1.015); }
+}
+
+@keyframes look-up {
+  from { transform: rotate(14deg); }
+  76% { transform: rotate(-4deg); }
+  to { transform: none; }
+}
+
+@keyframes carry-swing {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(28deg); }
+}
+
+@keyframes free-arm-swing {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes offer-flower {
+  from { transform: rotate(24deg); }
+  72% { transform: rotate(-4deg); }
+  to { transform: none; }
+}
+
+@keyframes flower-sway {
+  0%, 100% { transform: none; }
+  28% { transform: rotate(-5deg); }
+  72% { transform: rotate(4deg); }
+}
+
+@keyframes flower-settle {
+  0%, 100% { transform: none; }
+  43% { transform: rotate(6deg); }
+  77% { transform: rotate(-3deg); }
+}
+
+@keyframes step-out {
+  from { opacity: 0; transform: translateY(34px); }
+  38% { opacity: 1; }
+  80% { transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { transform: scaleY(.12); }
+}
+
+@keyframes smile {
+  from { transform: scale(.62, .25); }
+  70% { transform: scale(1.05, 1.12); }
+  to { transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes kneel {
+  from { transform: none; }
+  to { transform: var(--kneel-shift); }
+}
+
+@keyframes crouch-legs {
+  from { opacity: 1; transform: none; }
+  50% { opacity: 1; }
+  73%, to { opacity: 0; transform: translateX(8px) scaleY(.49); }
+}
+
+@keyframes show-kneeling-legs {
+  from, 47% { opacity: 0; transform: scaleY(1.44); }
+  75%, to { opacity: 1; transform: none; }
+}
+
+@keyframes look-at-stem {
+  from { transform: none; }
+  to { transform: rotate(30deg); }
+}
+
+@keyframes face-right {
+  from { transform: rotate(30deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes lower-arm {
+  from { transform: none; }
+  to { transform: rotate(var(--plant-angle)); }
+}
+
+@keyframes keep-flower-upright {
+  from { transform: none; }
+  to { transform: rotate(calc(-1 * var(--plant-angle))); }
+}
+
+@keyframes hide-held-flower {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+
+@keyframes drop-arm {
+  from { transform: rotate(var(--plant-angle)); }
+  to { transform: rotate(101deg); }
+}
+
+@keyframes exit-arm-swing {
+  0%, 100% { transform: rotate(101deg); }
+  50% { transform: rotate(88deg); }
+}
+
+@keyframes settle-stem {
+  0%, 100% { transform: none; }
+  38% { transform: rotate(-3deg); }
+  72% { transform: rotate(1deg); }
+}
+
+@keyframes breeze {
+  0%, 100% { --flower-breeze: 0; }
+  34% { --flower-breeze: 1; }
+  54% { --flower-breeze: .33; }
+  70% { --flower-breeze: .55; }
+}
+
+@keyframes unfurl {
+  from { opacity: 0; transform: rotate(18deg) scale(.32); }
+  68% { transform: rotate(-4deg) scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes settle-earth {
+  from { opacity: 0; }
+  24% { opacity: .8; }
+  to { opacity: 0; transform: translateY(-9px); }
+}
+
+@keyframes gaze-down {
+  from { transform: none; }
+  to { transform: translate(-2.5px, 3px); }
+}
+
+@keyframes make-room {
+  from { transform: none; }
+  to { transform: translateX(var(--balcony-offset)); }
+}
+
+@keyframes balcony-pop {
+  from { opacity: 0; transform: translateY(24px); }
+  35% { opacity: 1; }
+  66% { transform: translateY(-6px); }
+  84% { transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+@property --flower-breeze {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
